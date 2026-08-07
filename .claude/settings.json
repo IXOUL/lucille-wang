@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc *)",
+      "Bash(timeout 90 npx -y playwright@1.55 screenshot --viewport-size=1400,2400 --full-page http://localhost:3000 /private/tmp/claude-501/-Users-luoxi-personal/9abf421b-ac4f-40a5-810c-82e29290551b/scratchpad/preview.png)",
+      "Bash(npx -y playwright@1.55 screenshot --viewport-size=1400,2400 --full-page http://localhost:3000 /private/tmp/claude-501/-Users-luoxi-personal/9abf421b-ac4f-40a5-810c-82e29290551b/scratchpad/preview.png)",
+      "Bash(npx -y playwright@1.55 install chromium)",
+      "Bash(find ~/.npm/_npx -maxdepth 3 -iname \"playwright\" 2>/dev/null | head)",
+      "Read(//Users/luoxi/.npm/_npx/**)",
+      "Bash(node -e ' *)"
+    ]
+  }
+}
