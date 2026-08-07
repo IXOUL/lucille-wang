@@ -11,7 +11,7 @@ export default function Home() {
         <div className="group flex items-center gap-3 border-b border-stone-200 bg-stone-50 px-4 py-3">
           <TrafficLights />
           <span className="ml-2 text-sm font-semibold text-stone-500">
-            say hi 👋
+            intro/
           </span>
         </div>
         <div className="flex flex-col items-center gap-4 px-6 py-12 text-center sm:px-12">
@@ -43,7 +43,7 @@ export default function Home() {
       </TiltCard>
 
       <div className="flex flex-col items-center gap-3">
-        <p className="text-base text-stone-500">Let's be friends</p>
+        <p className="text-base text-stone-500">Say hi :-)</p>
         <DockRow>
           <a
             className="text-stone-500 transition-colors hover:text-rose-500"
