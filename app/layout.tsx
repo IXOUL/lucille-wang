@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Clock } from "./components/Clock";
 import "./globals.css";
@@ -28,8 +27,9 @@ export default function RootLayout({
         <div className="mx-auto flex min-h-screen max-w-3xl flex-col px-8 sm:px-16">
           <header className="sticky top-0 z-10 -mx-8 mb-6 flex flex-wrap items-center gap-3 rounded-b-3xl bg-[#fbf3e7]/90 px-8 py-4 shadow-[0_10px_24px_rgba(64,52,44,0.10)] backdrop-blur sm:-mx-16 sm:px-16">
             <Link href="/" className="flex items-center gap-2">
-              <Image
-                src="/logo.png"
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/icon.svg"
                 alt="Lucille logo"
                 width={28}
                 height={28}

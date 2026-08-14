@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { TiltCard } from "./components/TiltCard";
-import { DoodlePad } from "./components/DoodlePad";
 import { TrafficLights } from "./components/TrafficLights";
 import { DockRow } from "./components/DockRow";
+import { Decipher } from "./components/Decipher";
 
 export default function Home() {
   return (
@@ -21,6 +21,10 @@ export default function Home() {
           >
             Lucille Wang
           </h1>
+          <Decipher
+            text="hunter x hunter is resuming serialization"
+            className="text-lg font-medium"
+          />
           <p className="max-w-xl text-lg leading-loose text-stone-600">
             Hi! I'm Luoxi (Lucille), a sophomore at Princeton University studying Computer Science. I enjoy turning ideas and thoughts into fun products.
             I am broadly interested in multimodal generation.
@@ -100,8 +104,6 @@ export default function Home() {
           </a>
         </DockRow>
       </div>
-
-      <DoodlePad />
     </main>
   );
 }
