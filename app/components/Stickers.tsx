@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import type { CSSProperties } from "react";
 
 const CLOUD = "M18 50a12 12 0 0 1-2-23.8A16 16 0 0 1 46 22a13 13 0 0 1 2 28z";
@@ -59,7 +62,40 @@ function Wave({
   );
 }
 
+const DODGE_RADIUS = 170;
+const DODGE_DISTANCE = 45;
+
 export function Stickers() {
+  const wrappers = useRef<(HTMLDivElement | null)[]>([]);
+  const inners = useRef<(HTMLDivElement | null)[]>([]);
+
+  // Clouds and gulls ease away from the cursor when it gets close.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let frame = 0;
+    function onMove(e: MouseEvent) {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        wrappers.current.forEach((wrap, i) => {
+          const inner = inners.current[i];
+          if (!wrap || !inner) return;
+          const r = wrap.getBoundingClientRect();
+          const dx = r.left + r.width / 2 - e.clientX;
+          const dy = r.top + r.height / 2 - e.clientY;
+          const dist = Math.hypot(dx, dy) || 1;
+          const push =
+            dist < DODGE_RADIUS ? (1 - dist / DODGE_RADIUS) * DODGE_DISTANCE : 0;
+          inner.style.transform = `translate(${(dx / dist) * push}px, ${(dy / dist) * push}px)`;
+        });
+      });
+    }
+    window.addEventListener("mousemove", onMove);
+    return () => {
+      window.removeEventListener("mousemove", onMove);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
   return (
     <div
       aria-hidden
@@ -68,6 +104,9 @@ export function Stickers() {
       {drifters.map((d, i) => (
         <div
           key={i}
+          ref={(el) => {
+            wrappers.current[i] = el;
+          }}
           className="scene-drift absolute left-0"
           style={{
             top: d.top,
@@ -76,18 +115,25 @@ export function Stickers() {
             opacity: d.opacity,
           }}
         >
-          <svg
-            viewBox="0 0 64 64"
-            width={d.size}
-            height={d.size}
-            className={d.kind === "gull" ? "scene-bob" : ""}
+          <div
+            ref={(el) => {
+              inners.current[i] = el;
+            }}
+            style={{ transition: "transform 0.5s ease-out" }}
           >
-            {d.kind === "cloud" ? (
-              <path d={CLOUD} fill="#fff" />
-            ) : (
-              <path d={GULL} fill="#60a5fa" />
-            )}
-          </svg>
+            <svg
+              viewBox="0 0 64 64"
+              width={d.size}
+              height={d.size}
+              className={d.kind === "gull" ? "scene-bob" : ""}
+            >
+              {d.kind === "cloud" ? (
+                <path d={CLOUD} fill="#fff" />
+              ) : (
+                <path d={GULL} fill="#60a5fa" />
+              )}
+            </svg>
+          </div>
         </div>
       ))}
 
