@@ -36,22 +36,22 @@ export default function About() {
     <main className="w-full flex-1 pb-24 pt-4">
       <div className="grid gap-14 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] sm:items-start sm:gap-10">
         <div className="sm:sticky sm:top-20">
-          <TiltCard className="w-full overflow-hidden rounded-[20px] border border-stone-200 bg-white text-left shadow-[0_20px_40px_rgba(64,52,44,0.10)]">
-            <div className="group flex items-center gap-3 border-b border-stone-200 bg-stone-50 px-4 py-3">
+          <TiltCard className="w-full overflow-hidden rounded-[20px] border border-white bg-white/85 text-left shadow-[0_20px_50px_rgba(37,99,235,0.14)] backdrop-blur-md">
+            <div className="group flex items-center gap-3 border-b border-sky-100 bg-sky-50/80 px-4 py-3">
               <TrafficLights />
-              <span className="ml-2 text-sm font-semibold text-stone-500">
+              <span className="ml-2 text-xs font-bold uppercase tracking-[0.22em] text-ink/70">
                 about.md
               </span>
             </div>
             <div className="flex flex-col items-center gap-5 px-6 py-8 text-center sm:items-start sm:text-left">
               <h1
-                className="text-4xl font-bold text-stone-900"
+                className="text-4xl font-bold text-ink"
                 style={{ fontFamily: '"Unkempt", cursive' }}
               >
                 About
               </h1>
               <p
-                className="text-3xl text-rose-500"
+                className="text-3xl text-sea"
                 style={{ fontFamily: '"Unkempt", cursive' }}
               >
                 full of curiosity.
@@ -66,9 +66,9 @@ export default function About() {
                       key={hobby}
                       className={`rounded-full border px-4 py-1.5 text-sm font-medium shadow-sm ${
                         [
-                          "border-rose-200 bg-rose-50 text-rose-700",
-                          "border-amber-200 bg-amber-50 text-amber-700",
-                          "border-emerald-200 bg-emerald-50 text-emerald-700",
+                          "border-sky-200 bg-sky-50 text-sky-700",
+                          "border-blue-200 bg-blue-50 text-blue-700",
+                          "border-cyan-200 bg-cyan-50 text-cyan-700",
                         ][index % 3]
                       }`}
                       style={{ transform: `rotate(${[-3, 2, -2, 3, -1][index % 5]}deg)` }}
@@ -82,10 +82,10 @@ export default function About() {
           </TiltCard>
         </div>
 
-        <TiltCard className="w-full overflow-hidden rounded-[20px] border border-stone-200 bg-white text-left shadow-[0_20px_40px_rgba(64,52,44,0.10)]">
-          <div className="group flex items-center gap-3 border-b border-stone-200 bg-stone-50 px-4 py-3">
+        <TiltCard className="w-full overflow-hidden rounded-[20px] border border-white bg-white/85 text-left shadow-[0_20px_50px_rgba(37,99,235,0.14)] backdrop-blur-md">
+          <div className="group flex items-center gap-3 border-b border-sky-100 bg-sky-50/80 px-4 py-3">
             <TrafficLights />
-            <span className="ml-2 text-sm font-semibold text-stone-500">
+            <span className="ml-2 text-xs font-bold uppercase tracking-[0.22em] text-ink/70">
               Photos
             </span>
           </div>

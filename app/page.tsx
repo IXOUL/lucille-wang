@@ -3,20 +3,24 @@ import { TiltCard } from "./components/TiltCard";
 import { TrafficLights } from "./components/TrafficLights";
 import { DockRow } from "./components/DockRow";
 import { Decipher } from "./components/Decipher";
+import { CloudPeek, PerchedGull } from "./components/WindowDecor";
 
 export default function Home() {
   return (
-    <main className="flex flex-1 flex-col items-center gap-10 pb-24 pt-4 text-center">
-      <TiltCard className="w-full overflow-hidden rounded-[20px] border border-stone-200 bg-white text-left shadow-[0_20px_40px_rgba(64,52,44,0.10)]">
-        <div className="group flex items-center gap-3 border-b border-stone-200 bg-stone-50 px-4 py-3">
+    <main className="flex flex-1 flex-col items-center gap-10 pb-24 pt-10 text-center">
+      <TiltCard className="relative w-full rounded-[20px] border border-white bg-white/85 text-left shadow-[0_20px_50px_rgba(37,99,235,0.14)] backdrop-blur-md">
+        <PerchedGull className="-top-[42px] right-10 sm:right-16" />
+        <CloudPeek className="-bottom-7 -left-6 h-24 w-24 sm:-left-10 sm:h-28 sm:w-28" />
+        <CloudPeek className="-right-5 bottom-24 hidden h-16 w-16 opacity-90 sm:block" />
+        <div className="group flex items-center gap-3 rounded-t-[20px] border-b border-sky-100 bg-sky-50/80 px-4 py-3">
           <TrafficLights />
-          <span className="ml-2 text-sm font-semibold text-stone-500">
+          <span className="ml-2 text-xs font-bold uppercase tracking-[0.22em] text-ink/70">
             intro/
           </span>
         </div>
-        <div className="flex flex-col items-center gap-4 px-6 py-12 text-center sm:px-12">
+        <div className="flex flex-col items-center gap-4 rounded-b-[20px] px-6 py-12 text-center sm:px-12">
           <h1
-            className="text-[3.5rem] font-bold leading-none text-stone-900 sm:text-[4.75rem]"
+            className="text-[3.5rem] font-bold leading-none text-ink sm:text-[4.75rem]"
             style={{ fontFamily: '"Unkempt", cursive' }}
           >
             Lucille Wang
@@ -32,13 +36,13 @@ export default function Home() {
           <div className="mt-2 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/experience"
-              className="rounded-full bg-rose-500 px-6 py-3 text-base font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-rose-600"
+              className="rounded-full bg-sea px-6 py-3 text-base font-semibold text-white shadow-[0_6px_16px_rgba(79,141,176,0.35)] transition hover:-translate-y-0.5 hover:bg-[#3f7a9f]"
             >
               See my work →
             </Link>
             <Link
               href="/about"
-              className="rounded-full border border-stone-300 px-6 py-3 text-base font-semibold text-stone-700 transition hover:-translate-y-0.5 hover:border-rose-300 hover:text-rose-600"
+              className="rounded-full border border-sky-200 bg-white/70 px-6 py-3 text-base font-semibold text-ink transition hover:-translate-y-0.5 hover:border-sea hover:text-sea"
             >
               More about me →
             </Link>
@@ -48,9 +52,10 @@ export default function Home() {
 
       <div className="flex flex-col items-center gap-3">
         <p className="text-base text-stone-500">Say hi :-)</p>
+        <div className="rounded-2xl border border-white bg-white/70 px-7 pb-3 pt-4 shadow-[0_10px_30px_rgba(37,99,235,0.10)] backdrop-blur-md">
         <DockRow>
           <a
-            className="text-stone-500 transition-colors hover:text-rose-500"
+            className="text-ink/70 transition-colors hover:text-sea"
             href="mailto:lw8858@princeton.edu"
             aria-label="Email"
           >
@@ -75,7 +80,7 @@ export default function Home() {
             </svg>
           </a>
           <a
-            className="text-stone-500 transition-colors hover:text-rose-500"
+            className="text-ink/70 transition-colors hover:text-sea"
             href="https://github.com/IXOUL"
             aria-label="GitHub"
           >
@@ -89,7 +94,7 @@ export default function Home() {
             </svg>
           </a>
           <a
-            className="text-stone-500 transition-colors hover:text-rose-500"
+            className="text-ink/70 transition-colors hover:text-sea"
             href="https://www.linkedin.com/in/lucille-wang-766657345"
             aria-label="LinkedIn"
           >
@@ -103,6 +108,7 @@ export default function Home() {
             </svg>
           </a>
         </DockRow>
+        </div>
       </div>
     </main>
   );

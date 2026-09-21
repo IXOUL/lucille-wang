@@ -134,7 +134,7 @@ export function Decipher({ text, className }: { text: string; className?: string
                     ref={(el) => {
                       letterRefs.current[i] = el;
                     }}
-                    className="col-start-1 row-start-1 grid place-items-center text-rose-500 opacity-0 transition-transform duration-150 ease-out"
+                    className="col-start-1 row-start-1 grid place-items-center text-sea opacity-0 transition-transform duration-150 ease-out"
                     style={{ transitionProperty: "opacity, transform" }}
                   >
                     {ch}

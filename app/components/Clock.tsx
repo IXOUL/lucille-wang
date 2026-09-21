@@ -22,7 +22,7 @@ export function Clock() {
   if (!time) return null;
 
   return (
-    <span className="hidden font-medium tabular-nums text-stone-400 sm:inline">
+    <span className="hidden font-medium tabular-nums text-ink/40 sm:inline">
       {time}
     </span>
   );

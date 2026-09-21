@@ -1,20 +1,121 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fbf3e7;
-  --foreground: #40342c;
+  --background: #eef7fc;
+  --foreground: #1b3a57;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-ink: #1b3a57;
+  --color-paper: #eef7fc;
+  --color-sea: #4f8db0;
 }
+
 
 body {
   background-color: var(--background);
+  background-image: linear-gradient(to bottom, #bfe0f5 0%, #dff0fa 30%, #f4f9fb 65%, #fbf3e7 100%);
+  background-attachment: fixed;
   color: var(--foreground);
   font-family: "Inter", -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif;
   font-weight: 400;
   line-height: 1.6;
   font-size: 17px;
+}
+
+@keyframes scene-drift {
+  from {
+    transform: translateX(-30vw);
+  }
+  to {
+    transform: translateX(130vw);
+  }
+}
+
+@keyframes scene-wave {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scene-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(3deg);
+  }
+}
+
+.scene-drift {
+  animation: scene-drift linear infinite;
+}
+
+.scene-wave {
+  animation: scene-wave linear infinite;
+}
+
+.scene-bob {
+  animation: scene-bob 4s ease-in-out infinite;
+}
+
+.scene-boat {
+  animation: scene-bob 5s ease-in-out infinite;
+  transform-origin: 50% 90%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-drift,
+  .scene-wave,
+  .scene-bob,
+  .scene-boat {
+    animation: none;
+  }
+}
+
+@keyframes gull-head {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-4deg);
+  }
+}
+
+.gull-head {
+  transform-origin: 32px 58px;
+  animation: gull-head 3.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gull-head {
+    animation: none;
+  }
+}
+
+@keyframes card-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.card-bob {
+  animation: card-bob 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-bob {
+    animation: none;
+  }
 }

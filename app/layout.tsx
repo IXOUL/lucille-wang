@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Clock } from "./components/Clock";
+import { NavLinks } from "./components/NavLinks";
+import { Stickers } from "./components/Stickers";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -31,8 +33,9 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased">
-        <div className="mx-auto flex min-h-screen max-w-3xl flex-col px-8 sm:px-16">
-          <header className="sticky top-0 z-10 -mx-8 mb-6 flex flex-wrap items-center gap-3 rounded-b-3xl bg-[#fbf3e7]/90 px-8 py-4 shadow-[0_10px_24px_rgba(64,52,44,0.10)] backdrop-blur sm:-mx-16 sm:px-16">
+        <Stickers />
+        <div className="relative mx-auto flex min-h-screen max-w-3xl flex-col px-8 sm:px-16">
+          <header className="sticky top-0 z-10 rounded-b-3xl -mx-8 mb-6 flex flex-wrap items-center gap-3 border-b border-white/70 bg-white/50 px-8 py-4 shadow-[0_10px_30px_rgba(37,99,235,0.10)] backdrop-blur-md sm:-mx-16 sm:px-16">
             <Link href="/" className="flex items-center gap-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -43,39 +46,22 @@ export default function RootLayout({
                 className="rounded-md"
               />
               <span
-                className="text-lg font-bold text-stone-800"
+                className="text-lg font-bold text-ink"
                 style={{ fontFamily: '"Unkempt", cursive' }}
               >
                 Lucille
               </span>
             </Link>
-            <nav className="ml-auto flex items-center gap-1 text-sm font-medium text-stone-500">
-              <Link
-                className="rounded-lg px-3 py-1.5 transition hover:bg-stone-900/5 hover:text-stone-900"
-                href="/"
-              >
-                Home
-              </Link>
-              <Link
-                className="rounded-lg px-3 py-1.5 transition hover:bg-stone-900/5 hover:text-stone-900"
-                href="/experience"
-              >
-                Experience
-              </Link>
-              <Link
-                className="rounded-lg px-3 py-1.5 transition hover:bg-stone-900/5 hover:text-stone-900"
-                href="/about"
-              >
-                About
-              </Link>
-              <span className="mx-1 h-4 w-px bg-stone-300" />
+            <nav className="ml-auto flex items-center gap-1 text-sm font-semibold text-ink/70">
+              <NavLinks />
+              <span className="mx-1 h-4 w-px bg-sky-200" />
               <Clock />
             </nav>
           </header>
 
           <div className="flex flex-1 flex-col">{children}</div>
 
-          <footer className="py-10 text-center text-sm text-stone-400">
+          <footer className="py-10 text-center text-xs font-semibold uppercase tracking-[0.2em] text-ink/50">
             © 2026 Lucille Wang. All rights reserved.
           </footer>
         </div>
