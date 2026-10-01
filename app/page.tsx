@@ -56,7 +56,7 @@ export default function Home() {
         <DockRow>
           <a
             className="text-ink/70 transition-colors hover:text-sea"
-            href="mailto:lw8858@princeton.edu"
+            href="mailto:luoxi.wang@princeton.edu"
             aria-label="Email"
           >
             <svg
