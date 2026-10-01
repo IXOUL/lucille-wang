@@ -5,9 +5,11 @@ import { useRef, useState } from "react";
 export function TiltCard({
   children,
   className,
+  background,
 }: {
   children: React.ReactNode;
   className?: string;
+  background?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [transform, setTransform] = useState(
@@ -37,7 +39,7 @@ export function TiltCard({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       className={className}
-      style={{ transform, transition: "transform 0.2s ease-out" }}
+      style={{ transform, transition: "transform 0.2s ease-out", background }}
     >
       {children}
     </div>
