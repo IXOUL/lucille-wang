@@ -4,6 +4,7 @@ import { TrafficLights } from "../components/TrafficLights";
 
 type Item = {
   title: string;
+  label?: string;
   description: string;
   period?: string;
   href?: string;
@@ -51,7 +52,7 @@ function TitleBar({ label, linked }: { label: string; linked?: boolean }) {
 function ProjectWindow({ item }: { item: Item }) {
   const body = (
     <TiltCard className={`flex h-full flex-col ${WINDOW}`}>
-      <TitleBar label={slug(item.title)} linked={!!item.href} />
+      <TitleBar label={item.label ?? slug(item.title)} linked={!!item.href} />
       {item.image && (
         <div className="relative aspect-[16/10] w-full overflow-hidden bg-sky-50">
           <Image
@@ -131,6 +132,19 @@ function RolesWindow({ items }: { items: Item[] }) {
 export default function Experience() {
   const projects: Item[] = [
     {
+      title: "HackPrinceton",
+      description: "An application portal for Princeton’s hackathon.",
+      href: "https://my.hackprinceton.com/",
+      image: "/projects/hackprinceton-registration.webp",
+    },
+    {
+      title: "Princeton Chinese Theater",
+      label: "PCT",
+      description: "The website for Princeton Chinese Theater.",
+      href: "https://princetonchinesetheater-git-main-ixouls-projects.vercel.app/",
+      image: "/projects/princeton-chinese-theater-homepage.webp",
+    },
+    {
       title: "Food @ Princeton",
       description:
         "Data Story of 80 meals over 36 days during my first semester at Princeton",
@@ -176,11 +190,8 @@ export default function Experience() {
           className="text-5xl font-bold text-ink"
           style={{ fontFamily: '"Unkempt", cursive' }}
         >
-          Experience
+          Projects
         </h1>
-        <p className="text-lg text-stone-600">
-          Projects I&apos;ve built and roles I&apos;ve held.
-        </p>
       </div>
 
       {roles.length > 0 && (
