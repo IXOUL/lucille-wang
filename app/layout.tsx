@@ -54,7 +54,7 @@ export default function RootLayout({
             </Link>
             <nav className="ml-auto flex items-center gap-1 text-sm font-semibold text-ink/70">
               <NavLinks />
-              <span className="mx-1 h-4 w-px bg-sky-200" />
+              <span className="mx-1 hidden h-4 w-px bg-sky-200 sm:block" />
               <Clock />
             </nav>
           </header>

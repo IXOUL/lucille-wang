@@ -207,7 +207,7 @@ export default function Experience() {
           {projects.map((item, idx) => (
             <div
               key={item.title}
-              className="card-bob"
+              className="h-full"
               style={{ animationDelay: `${-idx * 1.7}s` }}
             >
               <ProjectWindow item={item} />

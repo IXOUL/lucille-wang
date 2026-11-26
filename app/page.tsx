@@ -5,6 +5,7 @@ import { TrafficLights } from "./components/TrafficLights";
 import { DockRow } from "./components/DockRow";
 import { Decipher } from "./components/Decipher";
 import { CloudPeek, PerchedGull } from "./components/WindowDecor";
+import { ResearchSection } from "./components/ResearchSection";
 
 // Perforated stamp edge: punch 2.5px holes on an 8px grid, then keep the interior solid.
 const stampMask =
@@ -120,6 +121,8 @@ export default function Home() {
       </TiltCard>
       </div>
       </div>
+
+      <ResearchSection onHomePage />
 
       <div className="flex flex-col items-center gap-3">
         <p className="text-[0.9375rem] text-stone-500">Say hi :-)</p>
