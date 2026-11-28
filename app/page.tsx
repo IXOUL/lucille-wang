@@ -122,7 +122,7 @@ export default function Home() {
       </div>
       </div>
 
-      <ResearchSection onHomePage />
+      {process.env.NODE_ENV === "development" && <ResearchSection onHomePage />}
 
       <div className="flex flex-col items-center gap-3">
         <p className="text-[0.9375rem] text-stone-500">Say hi :-)</p>

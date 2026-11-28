@@ -5,7 +5,9 @@ import { usePathname } from "next/navigation";
 
 const links = [
   { href: "/", label: "Home" },
-  { href: "/research", label: "Research" },
+  ...(process.env.NODE_ENV === "development"
+    ? [{ href: "/research", label: "Research" }]
+    : []),
   { href: "/experience", label: "Projects" },
   { href: "/about", label: "About" },
 ];
